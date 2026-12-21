@@ -1,0 +1,9 @@
+Horloge Keepcool Martinique : page plein ecran pour les TV des clubs, sans publicite.
+Depot PUBLIC : ne jamais y ecrire de code d'acces, de cle secrete ni de nom.
+
+- Tout est dans index.html. Les phrases du panneau vert sont en haut du script (PHRASES).
+- L'heure est UTC-4 toute l'annee et se cale sur l'horloge du serveur, pas sur celle de la TV.
+- Les TV verifient toutes les 15 minutes s'il y a une nouvelle version et se rechargent seules.
+  Cette verification porte sur index.html : apres un changement d'image, modifier aussi index.html.
+- Ecrans horizontaux et verticaux. Le panneau vert est au format 9:16 (1080 x 1920).
+- Le visuel vient de la charte 2026. Police Plus Jakarta Sans, licence dans polices/OFL.txt.
