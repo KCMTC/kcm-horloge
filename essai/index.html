@@ -25,7 +25,7 @@ body { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #00
 <div id="gris"></div>
 <div id="infos"><span id="police">Police Keepcool 0123456789</span><br><span id="texte"></span></div>
 <script>
-// Page de test : la même image affichée de six façons, pour trouver celle que la TV affiche bien.
+// Page de test : la même image en six versions, et la police de quatre façons, pour trouver celle que la TV affiche bien.
 (function () {
   var NOMS = ['A', 'B', 'C', 'D', 'E', 'F'], cases = [], lignes = {};
   function $(id) { return document.getElementById(id); }
@@ -50,22 +50,12 @@ body { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #00
     cases[i].insertBefore(m, cases[i].firstChild);
     return m;
   }
-  image(0, 'image.jpg');                                  // A : JPEG normal
-  var x = new XMLHttpRequest();                           // B : JPEG en mémoire, comme sur l'écran du club
-  x.open('GET', 'image.jpg', true); x.responseType = 'blob';
-  x.onload = function () { image(1, URL.createObjectURL(x.response)); };
-  x.send();
-  var c = document.createElement('canvas'), s = new Image(); // C : JPEG redessiné
-  c.width = 1920; c.height = 1080;
-  s.onload = function () {
-    var g = c.getContext('2d'); g.drawImage(s, 0, 0, 1920, 1080);
-    try { var p = g.getImageData(300, 900, 1, 1).data; info('pixel', p[0] + ',' + p[1] + ',' + p[2]); } catch (e) { info('pixel', 'erreur'); }
-  };
-  s.src = 'image.jpg';
-  cases[2].insertBefore(c, cases[2].firstChild);
-  image(3, 'image.png');                                  // D : PNG
-  cases[4].style.backgroundImage = 'url(image.jpg)';      // E : JPEG en fond
-  image(5, 'image-1280.jpg');                             // F : JPEG plus petit
+  image(0, "image.jpg");                                  // A : telle quelle (abîmée à Ducos)
+  image(1, "sans-profil.jpg");                            // B : sans profil de couleurs, comme sur l'écran du club
+  image(2, "image-1920.jpg");                             // C : JPEG refait en 1920
+  image(3, "image.png");                                  // D : PNG (nette à Ducos)
+  cases[4].style.backgroundImage = "url(sans-profil.jpg)"; // E : comme B, en fond
+  image(5, "image-1280.jpg");                             // F : JPEG refait en 1280 (nette à Ducos)
 
   for (var i = 0; i < 16; i++) {                          // du noir au gris foncé
     var g = document.createElement('i'), v = i * 5;
@@ -74,9 +64,17 @@ body { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #00
     $('gris').appendChild(g);
   }
   info('écran', screen.width + 'x' + screen.height + ' x' + (window.devicePixelRatio || 1) + ', page ' + window.innerWidth + 'x' + window.innerHeight + ', couleurs ' + screen.colorDepth);
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('800 20px Jakarta').then(function (f) { info('police', f.length ? 'chargée' : 'non trouvée'); }, function (e) { info('police', 'erreur ' + e); });
-  } else info('police', 'non vérifiable');
+  // Police : par adresse puis lue comme un fichier, en version complète puis allégée.
+  if (window.FontFace) [["P1", "PlusJakartaSans"], ["P2", "TV"]].forEach(function (v) {
+    var a = "../polices/" + v[1] + "-ExtraBold.ttf";
+    function essayer(cle, source) {
+      try { new FontFace("Essai" + cle, source).load().then(function () { info(cle, "ok"); }, function (e) { info(cle, String(e).slice(0, 90)); }); }
+      catch (e) { info(cle, String(e).slice(0, 90)); }
+    }
+    essayer(v[0] + " adresse", "url(" + a + ")");
+    var y = new XMLHttpRequest(); y.open("GET", a, true); y.responseType = "arraybuffer";
+    y.onload = function () { essayer(v[0] + " fichier", y.response); }; y.onerror = function () { info(v[0] + " fichier", "réseau"); }; y.send();
+  });
   info('navigateur', navigator.userAgent);
 
   // Vue d'ensemble 40 secondes, puis chaque image en plein écran 10 secondes, en boucle.
