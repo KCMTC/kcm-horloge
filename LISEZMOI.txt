@@ -15,7 +15,9 @@ FICHIERS
 
 FONCTIONNEMENT
 - Rien ne part sur les TV avant "Envoyer sur les TV" : un seul envoi groupe, car GitHub Pages limite a 10 mises en ligne par heure.
-- Les TV relisent leur programme toutes les 2 minutes et ne telechargent chaque fichier qu'une fois.
+- Les TV relisent leur programme toutes les minutes et ne telechargent chaque fichier qu'une fois.
 - Les TV verifient toutes les 15 minutes s'il y a une nouvelle version de la page et se rechargent seules.
+- Le contenu affiche se deduit de l'heure : une page rechargee reprend la ou elle en etait.
+- essai/ : page de test des images, a ouvrir sur une TV qui affiche mal les couleurs.
 - L'heure est UTC-4 toute l'annee et se cale sur le serveur, pas sur la TV.
 - Le visuel vient de la charte 2026. Police Plus Jakarta Sans, licence dans polices/OFL.txt.

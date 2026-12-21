@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Test TV</title>
+<style>
+@font-face { font-family: Jakarta; font-weight: 800; src: url(../polices/PlusJakartaSans-ExtraBold.ttf); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 1vw; }
+body { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; color: #fff; font-family: Arial, sans-serif; overflow: hidden; }
+.case { position: absolute; width: 32vw; height: 18vw; background: #000 center / 100% 100% no-repeat; }
+.case img, .case canvas { width: 100%; height: 100%; display: block; }
+.case b { position: absolute; left: 0; top: 0; background: #fff; color: #000; font-size: 2.2rem; padding: .2rem .9rem; }
+.grand { left: 0 !important; top: 0 !important; width: 100vw; height: 56.25vw; z-index: 5; }
+.grand b { font-size: 6rem; }
+#gris { position: absolute; left: 1vw; right: 1vw; top: 39.5vw; height: 6vw; }
+#gris i { float: left; width: 6.25%; height: 100%; font: 1rem Arial; color: #888; }
+#infos { position: absolute; left: 1vw; right: 1vw; top: 46.2vw; font-size: 1.35rem; line-height: 1.45; word-wrap: break-word; }
+#police { font-family: Jakarta, monospace; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="cases"></div>
+<div id="gris"></div>
+<div id="infos"><span id="police">Police Keepcool 0123456789</span><br><span id="texte"></span></div>
+<script>
+// Page de test : la même image affichée de six façons, pour trouver celle que la TV affiche bien.
+(function () {
+  var NOMS = ['A', 'B', 'C', 'D', 'E', 'F'], cases = [], lignes = {};
+  function $(id) { return document.getElementById(id); }
+  function info(cle, v) {
+    lignes[cle] = v;
+    var t = ''; for (var k in lignes) t += k + ' : ' + lignes[k] + '  |  ';
+    $('texte').textContent = t;
+  }
+  NOMS.forEach(function (n, i) {
+    var d = document.createElement('div');
+    d.className = 'case';
+    d.style.left = (1 + (i % 3) * 33) + 'vw';
+    d.style.top = (1 + Math.floor(i / 3) * 19) + 'vw';
+    d.innerHTML = '<b>' + n + '</b>';
+    $('cases').appendChild(d);
+    cases.push(d);
+  });
+  function image(i, src) {
+    var m = new Image();
+    m.onerror = function () { info(NOMS[i], 'illisible'); };
+    m.src = src;
+    cases[i].insertBefore(m, cases[i].firstChild);
+    return m;
+  }
+  image(0, 'image.jpg');                                  // A : JPEG normal
+  var x = new XMLHttpRequest();                           // B : JPEG en mémoire, comme sur l'écran du club
+  x.open('GET', 'image.jpg', true); x.responseType = 'blob';
+  x.onload = function () { image(1, URL.createObjectURL(x.response)); };
+  x.send();
+  var c = document.createElement('canvas'), s = new Image(); // C : JPEG redessiné
+  c.width = 1920; c.height = 1080;
+  s.onload = function () {
+    var g = c.getContext('2d'); g.drawImage(s, 0, 0, 1920, 1080);
+    try { var p = g.getImageData(300, 900, 1, 1).data; info('pixel', p[0] + ',' + p[1] + ',' + p[2]); } catch (e) { info('pixel', 'erreur'); }
+  };
+  s.src = 'image.jpg';
+  cases[2].insertBefore(c, cases[2].firstChild);
+  image(3, 'image.png');                                  // D : PNG
+  cases[4].style.backgroundImage = 'url(image.jpg)';      // E : JPEG en fond
+  image(5, 'image-1280.jpg');                             // F : JPEG plus petit
+
+  for (var i = 0; i < 16; i++) {                          // du noir au gris foncé
+    var g = document.createElement('i'), v = i * 5;
+    g.style.background = 'rgb(' + v + ',' + v + ',' + v + ')';
+    g.textContent = v;
+    $('gris').appendChild(g);
+  }
+  info('écran', screen.width + 'x' + screen.height + ' x' + (window.devicePixelRatio || 1) + ', page ' + window.innerWidth + 'x' + window.innerHeight + ', couleurs ' + screen.colorDepth);
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('800 20px Jakarta').then(function (f) { info('police', f.length ? 'chargée' : 'non trouvée'); }, function (e) { info('police', 'erreur ' + e); });
+  } else info('police', 'non vérifiable');
+  info('navigateur', navigator.userAgent);
+
+  // Vue d'ensemble 40 secondes, puis chaque image en plein écran 10 secondes, en boucle.
+  function tour(n) {
+    cases.forEach(function (d, i) { d.className = i === n ? 'case grand' : 'case'; });
+    setTimeout(function () { tour(n === 5 ? -1 : n + 1); }, n < 0 ? 40000 : 10000);
+  }
+  tour(-1);
+})();
+</script>
+</body>
+</html>
