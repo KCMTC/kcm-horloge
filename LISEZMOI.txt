@@ -1,9 +1,21 @@
-Horloge Keepcool Martinique : page plein ecran pour les TV des clubs, sans publicite.
-Depot PUBLIC : ne jamais y ecrire de code d'acces, de cle secrete ni de nom.
+Ecrans TV des clubs Keepcool Martinique : horloge, images et videos. Site global.
+Depot PUBLIC : ne jamais y ecrire de cle GitHub, de mot de passe ni de nom.
 
-- Tout est dans index.html. Les phrases du panneau vert sont en haut du script (PHRASES).
-- L'heure est UTC-4 toute l'annee et se cale sur l'horloge du serveur, pas sur celle de la TV.
-- Les TV verifient toutes les 15 minutes s'il y a une nouvelle version et se rechargent seules.
-  Cette verification porte sur index.html : apres un changement d'image, modifier aussi index.html.
-- Ecrans horizontaux et verticaux. Le panneau vert est au format 9:16 (1080 x 1920).
+PAGES
+- index.html : l'ecran TV. Sans rien : horloge seule. Avec ?club=ducos (fort-de-france, robert) : ecran du club.
+- gestion.html : l'administration, protegee par mot de passe.
+
+FICHIERS
+- config.js : liste des clubs et depot ou sont ranges leurs fichiers. Quand un club a son propre depot,
+  changer ses trois lignes ici, et ajouter ce depot a la cle GitHub.
+- regles.js : dates et heures d'affichage, phrases par defaut. Commun a la TV et a la gestion.
+- github.js : lecture, envoi et chiffrement de la cle.
+- clubs/<club>/ecran.json et medias/ : ecrits par la page de gestion, ne pas modifier a la main.
+- acces.json : cle GitHub chiffree par le mot de passe (AES-GCM, PBKDF2). Cle limitee a ces depots.
+
+FONCTIONNEMENT
+- Rien ne part sur les TV avant "Envoyer sur les TV" : un seul envoi groupe, car GitHub Pages limite a 10 mises en ligne par heure.
+- Les TV relisent leur programme toutes les 2 minutes et ne telechargent chaque fichier qu'une fois.
+- Les TV verifient toutes les 15 minutes s'il y a une nouvelle version de la page et se rechargent seules.
+- L'heure est UTC-4 toute l'annee et se cale sur le serveur, pas sur la TV.
 - Le visuel vient de la charte 2026. Police Plus Jakarta Sans, licence dans polices/OFL.txt.
