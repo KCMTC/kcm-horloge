@@ -120,7 +120,8 @@ dialog input[type=text] { width: 100%; }
 #message { white-space: pre-line; position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #000; color: #fff; padding: 14px 24px; border-radius: 14px; max-width: 90vw; z-index: 9; }
 #connexion #boite { width: 100%; max-width: 460px; }
 #connexion form { max-width: none; }
-#connexion h2 { font-size: 26px; margin-bottom: 8px; }
+#connexion h1 { font-size: 30px; margin: -12px 0 24px; }
+#connexion h2 { font-size: 22px; margin-bottom: 8px; }
 #connexion a { color: var(--vert); }
 #connexion li { margin-bottom: 8px; }
 #connexion .btn { border-color: var(--vert); }
@@ -145,6 +146,7 @@ dialog input[type=text] { width: 100%; }
 <div id="connexion">
   <div id="boite">
     <img src="images/logo-keepcool.png" alt="Keepcool Social Sports Club">
+    <h1 id="nom-site"></h1>
     <form id="f-connexion" hidden>
       <label for="mdp">Mot de passe</label>
       <input id="mdp" type="password" autocomplete="current-password" required>
@@ -156,7 +158,7 @@ dialog input[type=text] { width: 100%; }
       <p class="discret">À faire une seule fois. Ensuite, le mot de passe suffit, sur n’importe quel ordinateur.</p>
       <ol>
         <li><a href="https://github.com/settings/personal-access-tokens/new?name=Ecrans+KCM&amp;target_name=KCMTC&amp;expires_in=365&amp;contents=write" target="_blank" rel="noopener">Ouvre la création de clé sur GitHub</a>.</li>
-        <li>Dans « Repository access », choisis « Only select repositories », puis coche seulement <b>kcm-horloge</b>.</li>
+        <li>Dans « Repository access », choisis « Only select repositories », puis coche seulement : <b id="i-depots"></b>.</li>
         <li>Dans « Permissions », vérifie que « Contents » est sur « Read and write ».</li>
         <li>Clique sur « Generate token », copie la clé et colle-la ici.</li>
       </ol>
@@ -246,7 +248,7 @@ dialog input[type=text] { width: 100%; }
       <div class="vignette"><img id="r-image" alt=""></div>
       <div><label for="r-nom">Nom</label><input type="text" id="r-nom" maxlength="60"></div>
     </div>
-    <fieldset>
+    <fieldset id="choix-clubs">
       <legend>Dans quels clubs ?</legend>
       <div class="pastilles" id="r-clubs"></div>
     </fieldset>

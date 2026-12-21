@@ -212,7 +212,7 @@ function dessinerPlanning(l) {
   $('planning').replaceChildren(l.length ? t : txt('p', 'Aucun contenu pour ce club.', 'vide'));
 }
 
-const adresseTv = () => CLUBS.find(x => x.cle === club).site + '?club=' + club;
+const adresseTv = () => CLUBS.find(x => x.cle === club).site;
 function changerTv() { $('apercu').src = 'index.html?club=' + club + '&apercu=1'; $('adresse').textContent = adresseTv(); }
 
 /* ---------- Phrases du panneau vert ---------- */
@@ -354,7 +354,7 @@ $('f-reglage').addEventListener('submit', e => {
 $('reglage').addEventListener('close', () => setTimeout(suivant, 300));
 $('r-annuler').onclick = () => $('reglage').close();
 $('r-supprimer').onclick = e => {
-  if (e.target.textContent === 'Supprimer') { e.target.textContent = 'Supprimer de tous les clubs ?'; return; }
+  if (e.target.textContent === 'Supprimer') { e.target.textContent = e.target.dataset.question; return; }
   contenus = contenus.filter(c => c.uid !== courant.uid); change(); $('reglage').close();
 };
 function compteur(id, min, max, lire, ecrire) {
@@ -382,6 +382,13 @@ $('annuler-tout').onclick = () => { if (confirm('Annuler toutes les modification
 addEventListener('beforeunload', e => { if (!$('app').hidden && (envoiEnCours || modifies().length)) e.preventDefault(); });
 
 /* ---------- Connexion ---------- */
+const MEMOIRE = 'kcm-ecrans:' + CONFIG.depot; // tous nos sites partagent la même adresse kcmtc.github.io
+const depotsUtiles = [...new Set([CONFIG.depot, ...CLUBS.map(c => c.depot)])].map(d => d.split('/')[1]);
+$('i-depots').textContent = liste(depotsUtiles);
+$('nom-site').textContent = CLUBS.length > 1 ? 'Tous les clubs' : CLUBS[0].nom;
+// Sur le site d'un seul club, pas de choix de club.
+$('clubs').hidden = $('choix-clubs').hidden = $('phrase-partout').hidden = CLUBS.length < 2;
+$('r-supprimer').dataset.question = CLUBS.length > 1 ? 'Supprimer de tous les clubs ?' : 'Confirmer la suppression';
 let acces = null;
 const montrerInstallation = oui => { $('f-installation').hidden = !oui; $('f-connexion').hidden = oui; $('i-retour').hidden = !acces; };
 const erreurConnexion = m => { $('c-erreur').textContent = m; $('c-erreur').hidden = !m; };
@@ -389,7 +396,7 @@ const erreurConnexion = m => { $('c-erreur').textContent = m; $('c-erreur').hidd
 async function entrer(jeton) {
   GitHub.utiliser(jeton);
   await charger();
-  sessionStorage.setItem('kcm-ecrans', jeton); // oublié à la fermeture de l'onglet
+  sessionStorage.setItem(MEMOIRE, jeton); // oublié à la fermeture de l'onglet
   $('connexion').hidden = true; $('app').hidden = false;
 }
 async function occuper(form, f) {
@@ -420,12 +427,12 @@ $('f-installation').onsubmit = e => {
 };
 $('vers-installation').onclick = () => montrerInstallation(true);
 $('i-retour').onclick = () => montrerInstallation(false);
-$('sortir').onclick = () => { sessionStorage.removeItem('kcm-ecrans'); location.reload(); };
+$('sortir').onclick = () => { sessionStorage.removeItem(MEMOIRE); location.reload(); };
 
 (async () => {
-  const jeton = sessionStorage.getItem('kcm-ecrans');
+  const jeton = sessionStorage.getItem(MEMOIRE);
   try {
-    if (jeton) { try { return await entrer(jeton); } catch (e) { sessionStorage.removeItem('kcm-ecrans'); GitHub.utiliser(''); } }
+    if (jeton) { try { return await entrer(jeton); } catch (e) { sessionStorage.removeItem(MEMOIRE); GitHub.utiliser(''); } }
     const r = await fetch('acces.json', { cache: 'no-cache' });
     const t = r.ok ? await r.text() : await GitHub.texte(CONFIG.depot, 'acces.json');
     acces = t ? JSON.parse(t) : null;

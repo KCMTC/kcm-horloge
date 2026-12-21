@@ -235,9 +235,9 @@ body {
     dernier = t;
   }, 5000);
 
-  /* ---------- Contenus du club : index.html?club=ducos ---------- */
+  /* ---------- Contenus du club : ?club=ducos, ou CONFIG.defaut sur le site d'un club ---------- */
 
-  var club = (/[?&]club=([^&]*)/.exec(location.search) || [])[1];
+  var club = (/[?&]club=([^&]*)/.exec(location.search) || [])[1] || CONFIG.defaut;
   var dernierId = null;      // dernier contenu passé
   var demande = null;        // « Voir » depuis la page de gestion
   var phase = 'horloge';     // horloge, chargement, media ou transition

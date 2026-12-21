@@ -2,15 +2,15 @@ Ecrans TV des clubs Keepcool Martinique : horloge, images et videos. Site global
 Depot PUBLIC : ne jamais y ecrire de cle GitHub, de mot de passe ni de nom.
 
 PAGES
-- index.html : l'ecran TV. Sans rien : horloge seule. Avec ?club=ducos (fort-de-france, robert) : ecran du club.
+- index.html : l'ecran TV. Sans rien : horloge seule. Avec ?club=ducos (fort-de-france, robert) : ecran du club, aussi sur son propre site.
 - gestion.html : l'administration, protegee par mot de passe.
 
 FICHIERS
-- config.js : liste des clubs et depot ou sont ranges leurs fichiers. Quand un club a son propre depot,
-  changer ses trois lignes ici, et ajouter ce depot a la cle GitHub.
+- config.js : liste des clubs et depot ou sont ranges leurs fichiers (kcm-horloge-ducos, -fort-de-france, -robert).
+- copier-vers-clubs.sh : apres une modification des pages ici, les recopie dans les dossiers des clubs, a envoyer ensuite un par un.
 - regles.js : dates et heures d'affichage, phrases par defaut. Commun a la TV et a la gestion.
 - github.js : lecture, envoi et chiffrement de la cle.
-- clubs/<club>/ecran.json et medias/ : ecrits par la page de gestion, ne pas modifier a la main.
+- ecran.json et medias/ : dans le depot de chaque club, ecrits par la page de gestion, ne pas modifier a la main.
 - acces.json : cle GitHub chiffree par le mot de passe (AES-GCM, PBKDF2). Cle limitee a ces depots.
 
 FONCTIONNEMENT

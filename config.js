@@ -1,11 +1,10 @@
-/* Clubs et emplacement de leurs fichiers.
-   Quand un club aura son propre dépôt, il suffira de changer ses trois dernières valeurs :
-   depot: 'KCMTC/kcm-horloge-ducos', site: 'https://kcmtc.github.io/kcm-horloge-ducos/', dossier: '' */
+/* Site global : pilote les trois clubs. Chaque club range ses fichiers dans son propre dépôt. */
 var CONFIG = {
   depot: 'KCMTC/kcm-horloge', // dépôt de cette page : la clé chiffrée (acces.json) y est rangée
+  defaut: '',                 // club affiché par index.html sans ?club= (vide : horloge seule)
   clubs: [
-    { cle: 'ducos', nom: 'Ducos', depot: 'KCMTC/kcm-horloge', site: 'https://kcmtc.github.io/kcm-horloge/', dossier: 'clubs/ducos/' },
-    { cle: 'fort-de-france', nom: 'Fort-de-France', depot: 'KCMTC/kcm-horloge', site: 'https://kcmtc.github.io/kcm-horloge/', dossier: 'clubs/fort-de-france/' },
-    { cle: 'robert', nom: 'Le Robert', depot: 'KCMTC/kcm-horloge', site: 'https://kcmtc.github.io/kcm-horloge/', dossier: 'clubs/robert/' }
+    { cle: 'ducos', nom: 'Ducos', depot: 'KCMTC/kcm-horloge-ducos', site: 'https://kcmtc.github.io/kcm-horloge-ducos/', dossier: '' },
+    { cle: 'fort-de-france', nom: 'Fort-de-France', depot: 'KCMTC/kcm-horloge-fort-de-france', site: 'https://kcmtc.github.io/kcm-horloge-fort-de-france/', dossier: '' },
+    { cle: 'robert', nom: 'Le Robert', depot: 'KCMTC/kcm-horloge-robert', site: 'https://kcmtc.github.io/kcm-horloge-robert/', dossier: '' }
   ]
 };
